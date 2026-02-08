@@ -1,0 +1,621 @@
+/* =========================
+   Variables
+========================= */
+:root {
+  /* Fondo */
+  --bg: #33588c;
+  --card: #340f8b;
+
+  /* Texto */
+  --text: #ffffff;
+
+  /* Acentos */
+  --accent-hover: #6aa3ff;
+
+  /* Líneas y separadores */
+  --line: rgb(255, 255, 255);
+
+  /* Estados */
+  --overlay: rgba(50, 58, 69, 0.92);
+
+  /* Sombras */
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================
+   Base
+========================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: var(--bg);
+  padding: 16px 12px 40px;
+}
+
+/* =========================
+   Tipografía
+========================= */
+h1,
+h2,
+h3,
+p,
+a {
+  text-align: center;
+}
+
+a {
+  text-decoration: none;
+  color: var(--text);
+}
+
+#Proyectos div a{
+  font-size: 20px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+p,
+li {
+  color: var(--text);
+}
+
+#nombre {
+  color: var(--text);
+}
+
+h2 {
+  color: var(--text);
+}
+
+h3, .rosita {
+  color: #c8b1e3;
+}
+
+summary{
+  color: #000;
+}
+
+.cursiva {
+  font-style: italic;
+  color: var(--text);
+}
+
+.olita::before {
+  content: "~";
+}
+
+/* =========================
+   Layout
+========================= */
+main,
+footer,
+#Proyectos {
+  display: grid;
+  grid-gap: 1rem;
+  grid-template-columns: repeat(2, minmax(600px, 1fr));
+}
+
+header {
+  position: sticky;
+  top: 0px;
+  z-index: 2;
+  background-color: var(--bg);
+}
+
+#Proyectos,
+#sub-header,
+.titulo {
+  grid-column: 1 / -1;
+}
+
+footer,
+#Proyectos {
+  place-items: center; /* centra horizontal y vertical */
+}
+
+/* =========================
+   Cards
+========================= */
+.card,
+#sub-header,
+#boton-reinicio {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+  padding-top: 10px;
+  padding-bottom: 15px;
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.04),
+      rgba(0, 0, 0, 0.06)
+    ),
+    var(--card);
+}
+
+/* =========================
+   Overlay (cards)
+========================= */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+
+  backdrop-filter: blur(2px);
+  opacity: 1;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+
+  background: linear-gradient(
+    135deg,
+    rgba(50, 58, 69, 0.96),
+    rgba(30, 35, 55, 0.96)
+  );
+}
+
+.card:hover::before {
+  opacity: 0;
+}
+
+/* =========================
+   Overlays por sección (::after)
+========================= */
+#Contacto::after,
+#Sobre-mi::after,
+#Formación::after,
+#Cursos::after,
+#exp::after,
+#skills::after,
+#soft-skills::after,
+#Idiomas::after {
+  font-size: 4em;
+  font-style: italic;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  opacity: 1;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+#Contacto::after {
+  content: "Contacto";
+}
+
+#Sobre-mi::after {
+  content: "Sobre mi";
+}
+
+#Formación::after {
+  content: "Formación";
+}
+
+#Cursos::after {
+  content: "Cursos";
+}
+
+#exp::after {
+  content: "Experiencia";
+}
+
+#skills::after {
+  content: "Skills";
+}
+
+#Idiomas::after {
+  content: "Idiomas";
+}
+
+#soft-skills::after {
+  content: "Soft skills";
+}
+
+#Proyectos::after {
+  content: "Proyectos";
+  font-size: 7em;
+  font-style: italic;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  opacity: 1;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+#Contacto:hover::after,
+#Sobre-mi:hover::after,
+#Formación:hover::after,
+#Cursos:hover::after,
+#exp:hover::after,
+#Proyectos:hover::after,
+#skills:hover::after,
+#soft-skills:hover::after,
+#Idiomas:hover::after {
+  opacity: 0;
+}
+
+/* =========================
+   Sub-header
+========================= */
+#sub-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  position: relative;
+  padding-left: 150px;
+  padding-right: 150px;
+
+  background: linear-gradient(135deg, #3b1c91 0%, #3a1d7a 25%, #2f4e88 100%);
+}
+
+.tecnologias {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.tech-icon-left,
+.tech-icon-right {
+  width: auto;
+  height: 100px;
+  opacity: 0.9;
+}
+
+/* =========================
+   Imagen principal
+========================= */
+#imagen-personal {
+  width: 160px;
+  height: auto;
+  border-radius: 10px;
+  border-style: solid;
+  border-color: #ffffff;
+  border-width: 3px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* =========================
+   Contacto
+========================= */
+#Contacto {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  gap: 10px;
+}
+
+#Contacto h2,
+#boton-reinicio {
+  grid-column: 1 / -1;
+}
+
+#mail-boton,
+#telefono-boton {
+  display: none;
+}
+
+/* =========================
+   Proyectos (grid interno)
+========================= */
+#Proyectos {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+#Proyectos,
+#Sobre-mi {
+  background: linear-gradient(135deg, #3a1d7a, #2f4e88);
+}
+
+#Proyectos div {
+  border-style: solid;
+  border-radius: 18px;
+  padding-top: 10px;
+  padding-bottom: 15px;
+  padding-left: 10px;
+  padding-right: 10px;
+  background-color: rgb(169, 113, 193);
+}
+
+#Proyectos div h3 {
+  color: #000;
+}
+
+/* =========================
+   Iconos / Botones
+========================= */
+.icono {
+  width: 50px;
+  margin-top: 10px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#subida {
+  background-color: rgb(71, 0, 132);
+  border-style: solid;
+  border-color: black;
+  border-width: 3px;
+
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2;
+
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#subida img {
+  display: block;
+}
+
+.icono:hover,
+#subida:hover,
+#boton-reinicio:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+}
+
+/* =========================
+   Nav (details menu)
+========================= */
+.nav {
+  background-color: var(--text);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.nav summary {
+  list-style: none;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+/* Quitar el triangulito en navegadores que lo muestran */
+.nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav details a  
+{
+  display: block;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: black;
+  border-top: 1px solid rgba(229, 231, 235, 0.15);
+  text-align: center;
+}
+
+.nav details a:active {
+  opacity: 0.8;
+}
+
+nav {
+  display: none;
+}
+
+/* =========================
+   Botón reinicio
+========================= */
+#boton-reinicio {
+  height: 70%;
+  width: 85%;
+  background-color: var(--text);
+  border-style: solid;
+  border-color: #000;
+  place-self: center;
+  font-size: 2em;
+  font-style: italic;
+  color: #2f4e88;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+/* =========================
+   Mobile
+========================= */
+@media (max-width: 769px) {
+  main,
+  footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card{
+    width: 100%;
+  }
+
+  .card::before,
+  .cursiva::before,
+  #Contacto::after,
+  #Sobre-mi::after,
+  #Formación::after,
+  #Cursos::after,
+  #exp::after,
+  #Proyectos::after,
+  #skills::after,
+  #soft-skills::after,
+  #Idiomas::after,
+  #subida,
+  #boton-reinicio,
+  #Contacto p {
+    display: none;
+  }
+
+  #sub-header {
+    grid-template-columns: 1fr;
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  .tecnologias {
+    display: none;
+  }
+
+  #soft-skills {
+    margin-bottom: 50px;
+  }
+
+  nav {
+    display: block;
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    z-index: 2;
+  }
+
+  nav a,
+  nav summary {
+
+  }
+
+  #Proyectos {
+    grid-template-columns: 1fr;
+  }
+
+  #mail-boton,
+  #telefono-boton {
+    display: block;
+  }
+}
+
+/* =========================
+   Print
+========================= */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+  }
+
+  .card,
+  #sub-header{
+    background: #fff !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    border: 1px solid #ddd;
+  }
+
+  .card::before,
+  .card::after,
+  #Contacto::after,
+  #Sobre-mi::after,
+  #Formación::after,
+  #Cursos::after,
+  #exp::after,
+  #Proyectos::after,
+  #skills::after,
+  #Idiomas::after,
+  #boton-reinicio {
+    display: none !important;
+    content: "" !important;
+  }
+
+  #subida,
+  .nav{
+    display: none !important;
+  }
+
+  header {
+    position: static !important;
+    background: #fff !important;
+  }
+
+  main,
+  footer {
+    display: block !important;
+  }
+
+  .card,
+  #sub-header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-top: 10px !important;
+    padding: 10px !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  .cursiva,
+  .rosita {
+    color: #000 !important;
+    font-style: normal;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.9em;
+  }
+
+  a[href^="#"]::after {
+    content: "" !important;
+  }
+
+  #Contacto {
+    grid-template-columns: repeat(1, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  #Contacto a[href^="mailto:"],
+  #Contacto a[href^="tel:"] {
+    display: none !important;
+  }
+
+  .icono {
+    width: 16px !important;
+    height: auto !important;
+    filter: none !important;
+    transform: none !important;
+    margin-top: 0 !important;
+  }
+
+  #Proyectos {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  #Proyectos div {
+    border-style: none;
+  }
+}
